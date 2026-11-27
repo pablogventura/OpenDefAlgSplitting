@@ -1,0 +1,10 @@
+family,n,hit_median_s,merge_median_s,hit_n,merge_n,ratio
+alg_random,8,0.004168,0.001118,5,5,0.268
+alg_random,16,0.034011,0.015477,5,5,0.455
+alg_random,32,0.207205,0.221589,5,5,1.07
+boole,8,0.001932,0.000355,5,5,0.184
+boole,16,0.002823,0.003225,5,5,1.14
+boole,32,0.001854,0.042536,5,5,22.9
+grupo_abeliano_diverso,8,0.002752,0.000409,5,5,0.149
+grupo_abeliano_diverso,16,0.02343,0.003457,5,5,0.148
+grupo_abeliano_diverso,32,0.033827,0.027395,5,5,0.81
