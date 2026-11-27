@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "master_seed": 20260908,
+  "n_per_cell_smoke": 5,
+  "n_per_cell_full": 30,
+  "target_arity": 2,
+  "formula_depth": 3,
+  "formula_conjuncts": 2,
+  "sizes_i": [3, 4, 5, 6, 7, 8],
+  "timeout_secs_by_n": {
+    "8": 60,
+    "16": 90,
+    "32": 180,
+    "64": 300,
+    "128": 600,
+    "256": 3600
+  },
+  "families": [
+    {
+      "id": "boole",
+      "script": "genera_boole.py",
+      "sig": {"m": 2, "j": 2}
+    },
+    {
+      "id": "grupo_abeliano_diverso",
+      "script": "genera_grupo_abeliano_diverso.py",
+      "sig": {"Sum": 2, "Neg": 1, "Zero": 0}
+    },
+    {
+      "id": "alg_random",
+      "script": "genera_alg_random.py",
+      "sig": {"f0": 2},
+      "alg_random_arities": [2]
+    }
+  ]
+}

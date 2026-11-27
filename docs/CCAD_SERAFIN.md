@@ -120,14 +120,47 @@ bash scripts/ccad/postprocess_on_login.sh
 ## Reglas de los `#SBATCH` (no olvidar)
 
 - `--partition=short` o `multi`
-- `--nodes=1 --ntasks=1 --cpus-per-task=64` (nodo exclusivo)
-- `--mem=0` (toda la RAM del nodo)
+- `--nodes=1 --ntasks=1 --cpus-per-task=64` (nodo exclusivo; **no** pedir 8 CPUs:
+  Slurm CCAD exige ≥ ~60 CPUs por nodo)
+- `--mem=0` (toda la RAM del nodo) o un tope explícito (`--mem=64G`) si querés
+  cgroup más chico; con 64G el suite historic OOM-eó al final aunque el CSV
+  ya estuviera escrito
 - `--time=01:00:00` en `short`; hasta `2-00:00:00` en `multi`
-- `--mail-type=END,FAIL` y `--mail-user=pablogventura@gmail.com`
+- `--mail-type=BEGIN,END,FAIL,REQUEUE,TIME_LIMIT` y `--mail-user=...`
+  (`END,FAIL` solo no avisa jobs trabados en PENDING/held)
 - Logs en `~/jobs/<job>/slurm-%j.{out,err}`
 
-Al terminar, cada job escribe `~/jobs/<job>/DONE` con `STATUS=...` y manda mail.
-Si falla el build o el script, `DONE` queda con `STATUS=*_FAIL` y exit ≠ 0.
+Al terminar, cada job escribe `~/jobs/<job>/DONE` con `STATUS=...` y puede
+mandar mail vía `mail` del login/compute. Si falla el build o el script,
+`DONE` queda con `STATUS=*_FAIL` y exit ≠ 0.
+
+### Historic families (HIT vs merge)
+
+Ver **`docs/HISTORIC_FAMILIES_SERAFIN.md`** y `benches/scale/results/SERAFIN_HISTORIC_JOBS.md`.
+
+```bash
+# suite completa (540 modelos, hasta |U|=256):
+HISTORIC_ENGINE=both bash scripts/ccad/sync_and_submit_historic.sh
+
+# solo alg_random n256 en 3 shards (timeout 3 h, mem=0):
+HISTORIC_ENGINE=both bash scripts/ccad/submit_historic_alg_n256.sh
+```
+
+Los nodos de cómputo **no tienen** `python3`: los jobs `*_alg_n256` patchean el
+CSV full con bash + `flock`.
+
+### Watchdog de cola (PENDING/held)
+
+Slurm no manda mail por "meses en hold". En el login:
+
+```bash
+bash scripts/ccad/watch_jobs_stuck_mail.sh
+# cron sugerido (ya instalable):
+# 15 * * * * bash $HOME/src/OpenDefAlgSplitting/scripts/ccad/watch_jobs_stuck_mail.sh \
+#   >>$HOME/jobs/watch_stuck/cron.log 2>&1
+```
+
+Alerta una vez por job id si hay hold/bloqueo o PENDING > `PENDING_HOURS` (24).
 
 ## Aviso local (opcional)
 

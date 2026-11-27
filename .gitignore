@@ -66,6 +66,7 @@ Thumbs.db
 # Scale corpus is regenerable from manifest + generate_scale_corpus.py
 benches/scale/corpus/
 benches/scale/corpus_range/
+benches/scale/corpus_historic/
 benches/scale/results/*.log
 benches/scale/results/*.pid
 benches/scale/results/archive_*/
